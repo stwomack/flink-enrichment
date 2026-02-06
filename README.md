@@ -30,13 +30,15 @@ External Systems (Gate, Crew, Weather)
 
 ## Building
 
-Build the fat JAR:
+Build the fat JAR for Flink cluster submission:
 
 ```bash
-mvn clean package
+mvn clean package -Plocal
 ```
 
 This produces `target/flink-enrichment-job.jar`.
+
+**Note:** The `-Plocal` profile includes Flink dependencies needed for compilation. These are marked as `provided` scope (supplied by Flink cluster at runtime) but needed during the build.
 
 ## Running
 
@@ -65,7 +67,7 @@ open http://localhost:8081
 Or:
 
 ```bash
-mvn compile exec:java -Dexec.mainClass="com.temporal.flink.FlinkEnrichmentJob"
+mvn -Plocal compile exec:java -Dexec.mainClass="com.temporal.flink.FlinkEnrichmentJob"
 ```
 
 ## Testing

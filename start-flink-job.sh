@@ -15,4 +15,4 @@ echo "  Input topic:  raw-flight-events"
 echo "  Output topic: flight-events"
 echo ""
 
-mvn -q -e compile exec:java -Dexec.mainClass="com.temporal.flink.FlinkEnrichmentJob"
+mvn -Plocal -q -e compile exec:java -Dexec.mainClass="com.temporal.flink.FlinkEnrichmentJob"
